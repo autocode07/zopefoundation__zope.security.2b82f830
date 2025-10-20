@@ -225,7 +225,6 @@ class CheckerPy(object):
             return
 
         if name != '__iter__' or hasattr(object, name):
-            __traceback_supplement__ = (TracebackSupplement, object)
             raise ForbiddenAttribute(name, object)
 
     check_getattr = check # 'See IChecker'
