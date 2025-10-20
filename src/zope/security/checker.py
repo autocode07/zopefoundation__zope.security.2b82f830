@@ -562,19 +562,23 @@ class CheckerLoggingMixin(object):
     __setitem__ = check_getattr
 
     def check_setattr(self, object, name):
-        try:
-            super(CheckerLoggingMixin, self).check_setattr(object, name)
-            if self.verbosity > 1:
-                self._log(
-                    '[CHK] + Granted setattr: %s on %r' % (name, object), 2)
-        except Unauthorized:
-            self._log(
-                '[CHK] - Unauthorized setattr: %s on %r' % (name, object))
-            raise
-        except ForbiddenAttribute:
-            self._log(
-                '[CHK] - Forbidden setattr: %s on %r' % (name, object))
-            raise
+        'See IChecker'
+        if self.set_permissions:
+            permission = self.set_permissions.get(name)
+        else:
+            permission = None
+
+        if permission is not None:
+            if permission is CheckerPublic:
+                return # Public
+            if thread_local.interaction.checkPermission(permission, object):
+                return # allowed
+            else:
+                __traceback_supplement__ = (TracebackSupplement, object)
+                raise Unauthorized(object, name, permission)
+
+        __traceback_supplement__ = (TracebackSupplement, object)
+        raise ForbiddenAttribute(name, object)
 
 
 if WATCH_CHECKERS: #pragma NO COVER
