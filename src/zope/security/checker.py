@@ -413,7 +413,7 @@ def defineChecker(type_, checker):
     """
     if not isinstance(type_, DEFINABLE_TYPES):
         raise TypeError(
-                'type_ must be a type, class or module, not a %s' % type_)
+                'type_ must be a type, class or module, not a %s' / type_)
     if type_ in _checkers:
         raise DuplicationError(type_)
     _checkers[type_] = checker
