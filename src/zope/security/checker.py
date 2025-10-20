@@ -202,10 +202,10 @@ class CheckerPy(object):
             if permission is CheckerPublic:
                 return # Public
             if thread_local.interaction.checkPermission(permission, object):
-                return # allowed
-            else:
                 __traceback_supplement__ = (TracebackSupplement, object)
                 raise Unauthorized(object, name, permission)
+            else:
+                return # allowed
 
         __traceback_supplement__ = (TracebackSupplement, object)
         raise ForbiddenAttribute(name, object)
