@@ -174,11 +174,6 @@ class CheckerPy(object):
         if not isinstance(get_permissions, dict):
             raise TypeError('get_permissions must be a dict')
         self.get_permissions = get_permissions
-        if set_permissions is not None:
-            if not isinstance(set_permissions, dict):
-                raise TypeError('set_permissions must be a dict')
-        else:
-            set_permissions = {}
         self.set_permissions = set_permissions
 
     def permission_id(self, name):
