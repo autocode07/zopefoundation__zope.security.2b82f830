@@ -322,10 +322,6 @@ def NamesChecker(names=(), permission_id=CheckerPublic, **__kw__):
 
     data = {}
     data.update(__kw__)
-    for name in names:
-        if data.get(name, permission_id) is not permission_id:
-            raise DuplicationError(name)
-        data[name] = permission_id
 
     return Checker(data)
 
