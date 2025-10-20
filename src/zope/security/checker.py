@@ -292,8 +292,7 @@ class Global(object):
         return self.__name__
 
     def __repr__(self):
-        return "%s(%s,%s)" % (self.__class__.__name__,
-                              self.__name__, self.__module__)
+        return "<%s %r>" % (self.__class__.__name__, self.__name__)
 
 # Marker for public attributes
 CheckerPublic = Global('CheckerPublic')
